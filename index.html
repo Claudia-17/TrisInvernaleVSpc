@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tris Invernale vs PC</title>
+    <link rel="stylesheet" href="Tris.css">
+    <script src="Tris.js" defer></script>
+</head>
+<body>
+
+   <body>
+
+  <div id="sfondo-invernale" aria-hidden="true">
+    <div class="pupazzo-gigante">⛄</div>
+  </div>
+
+  <!-- <img src="CRlogo.png" alt="Il mio logo" class="logo-intestazione"> -->
+
+  <h1>Tris Invernale vs PC</h1>
+  <p class="regola-torneo">Sfida su <strong>5 partite</strong>: vince chi fa più punti.</p>
+
+  <div class="controlli-difficolta">
+    <label for="difficolta">Difficoltà:</label>
+    <select id="difficolta">
+      <option value="facile">Facile</option>
+      <option value="medio" selected>Medio</option>
+      <option value="imbattibile">Difficile</option>
+    </select>
+  </div>
+
+  <div class="info-torneo">
+    <div id="contatore-partite">Partita 1 di 5 — Mancano 5 partite</div>
+    <div id="chi-inizia" class="badge-turno">Inizi tu (❄️)</div>
+    <div class="punteggi">
+      <span class="punti-tu">Tu (❄️): <strong id="punti-giocatore">0</strong></span>
+      <span class="punti-pareggi">Pari: <strong id="punti-pareggi">0</strong></span>
+      <span class="punti-pc">PC (⛄): <strong id="punti-pc">0</strong></span>
+    </div>
+  </div>
+
+  <div id="stato">Tocca a te (❄️)</div>
+
+  <div class="griglia" id="griglia">
+    <div class="cella" data-indice="0"></div>
+    <div class="cella" data-indice="1"></div>
+    <div class="cella" data-indice="2"></div>
+    <div class="cella" data-indice="3"></div>
+    <div class="cella" data-indice="4"></div>
+    <div class="cella" data-indice="5"></div>
+    <div class="cella" data-indice="6"></div>
+    <div class="cella" data-indice="7"></div>
+    <div class="cella" data-indice="8"></div>
+  </div>
+
+  <button id="azione-btn" class="nascosto">Prossima partita</button>
+
+  <div class="storico-record">
+    <div class="numeri-record">
+      <span>🏆 Vinti: <strong id="record-vinti">0</strong></span>
+      <span>🤝 Pari: <strong id="record-pareggi">0</strong></span>
+      <span>❌ Persi: <strong id="record-persi">0</strong></span>
+    </div>
+    <button id="azzera-record" class="btn-piccolo">Azzera</button>
+  </div>
+
+  <footer class="footer-pagina">
+  <img src="CRlogo.png" alt="Logo" class="logo-footer">
+  <p class="testo-copyright">&copy; 2026 </p>
+</footer>
+
+
+  <script src="script.js"></script>
+</body>
+</html>

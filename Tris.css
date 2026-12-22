@@ -1,0 +1,307 @@
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100dvh;
+  margin: 0;
+  padding: 12px;
+  background: linear-gradient(180deg, #cce3f5 0%, #eef5f9 100%);
+  color: #1d3557;
+  overflow-x: hidden;
+  touch-action: manipulation;
+}
+
+/* Sfondo animato */
+#sfondo-invernale {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.pupazzo-gigante {
+  position: absolute;
+  bottom: -15px;
+  right: 3%;
+  font-size: clamp(10rem, 32vw, 18rem);
+  opacity: 0.35;
+  user-select: none;
+  animation: dondolio-pupazzo 4s ease-in-out infinite alternate;
+}
+
+.logo-intestazione {
+  height: 65px;          /* Fissa l'altezza esatta (abbassa a 35px se lo vuoi più discreto) */
+  width: auto;           /* Calcola la larghezza in automatico senza deformarlo */
+  max-width: 200px;      /* Evita che sbordi se è molto largo */
+  margin-bottom: 8px;
+  object-fit: contain;
+  display: block;
+}
+
+@keyframes dondolio-pupazzo {
+  0% { transform: rotate(-4deg) translateY(0px); }
+  100% { transform: rotate(4deg) translateY(-10px); }
+}
+
+.elemento-fluttuante {
+  position: absolute;
+  top: -50px;
+  user-select: none;
+  opacity: 0.7;
+  animation-name: caduta-fluttuante;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes caduta-fluttuante {
+  0% { transform: translateY(-50px) translateX(0px) rotate(0deg); }
+  50% { transform: translateY(50vh) translateX(20px) rotate(180deg); }
+  100% { transform: translateY(110vh) translateX(-15px) rotate(360deg); }
+}
+
+/* Intestazione e controlli */
+h1 {
+  margin: 0 0 4px 0;
+  font-size: clamp(1.4rem, 5vw, 1.9rem);
+  text-align: center;
+}
+
+.regola-torneo {
+  margin: 0 0 10px 0;
+  font-size: 0.85rem;
+  color: #457b9d;
+  text-align: center;
+}
+
+.controlli-difficolta {
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+select {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 2px solid #b8d0eb;
+  background-color: rgba(255, 255, 255, 0.463);;
+  color: #1d3557;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* Box informazioni torneo */
+.info-torneo {
+  background-color: rgba(255, 255, 255, 0.463);
+  border: 2px solid #b8d0eb;
+  padding: 10px 16px;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  text-align: center;
+  margin-bottom: 12px;
+  width: 100%;
+  max-width: 340px;
+}
+
+#contatore-partite {
+  font-size: 0.85rem;
+  color: #333;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.badge-turno {
+  display: inline-block;
+  font-size: 0.8rem;
+  background-color: #e0fbfc;
+  color: #0077b6;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.punteggi {
+  display: flex;
+  justify-content: space-around;
+  font-size: 1rem;
+}
+
+.punti-tu strong { color: #0077b6; }
+.punti-pc strong { color: #e76f51; }
+
+/* #stato {
+  font-size: 1.15rem;
+  font-weight: bold;
+  margin-bottom: 12px;
+  min-height: 1.4em;
+  text-align: center;
+}
+
+#stato.vittoria { color: #2a9d8f; }
+#stato.sconfitta { color: #e63946; }
+#stato.pareggio { color: #e76f51; } */
+
+#stato {
+  font-size: clamp(1.35rem, 5vw, 1.65rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 8px 20px;
+  margin-bottom: 14px;
+  border-radius: 50px;
+  background-color: rgba(255, 255, 255, 0.463);
+  box-shadow: 0 4px 12px rgba(29, 53, 87, 0.12);
+  border: 2px solid #b8d0eb;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+/* Quando vinci il round */
+#stato.vittoria {
+  background-color: #2a9d8f;
+  color: #ffffff;
+  border-color: #1b7a6e;
+  transform: scale(1.05);
+}
+
+/* Quando perdi il round */
+#stato.sconfitta {
+  background-color: #e63946;
+  color: #ffffff;
+  border-color: #b51724;
+  transform: scale(1.05);
+}
+
+/* Quando pareggi */
+#stato.pareggio {
+  background-color: #f4a261;
+  color: #ffffff;
+  border-color: #e76f51;
+}
+
+
+/* Griglia responsiva per smartphone */
+.griglia {
+  display: grid;
+  grid-template-columns: repeat(3, clamp(85px, 27vw, 105px));
+  grid-template-rows: repeat(3, clamp(85px, 27vw, 105px));
+  gap: 8px;
+}
+
+.cella {
+  background-color: rgba(255, 255, 255, 0.463);
+  border: 2px solid #b8d0eb;
+  border-radius: 12px;
+  font-size: clamp(2.2rem, 9vw, 2.8rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.15s, transform 0.1s;
+}
+
+.cella:active {
+  transform: scale(0.95);
+  background-color: #e0fbfc;
+}
+
+.cella.vincente {
+  background-color: #d8f3dc;
+  border-color: #2a9d8f;
+}
+
+/* Pulsanti */
+button {
+  margin-top: 14px;
+  padding: 12px 22px;
+  font-size: 1rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  background-color: #0077b6;
+  color: #fff;
+  cursor: pointer;
+  width: 100%;
+  max-width: 340px;
+}
+
+button:active {
+  background-color: #023e8a;
+}
+
+.nascosto {
+  visibility: hidden;
+}
+
+/* Storico record */
+.storico-record {
+  margin-top: 14px;
+  background-color: #b8d0eb80;
+  padding: 8px 14px;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.06);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 340px;
+  font-size: 0.85rem;
+}
+
+.numeri-record {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-piccolo {
+  margin-top: 0;
+  padding: 5px 10px;
+  font-size: 0.78rem;
+  background-color: #6c757d;
+  width: auto;
+}
+
+/* Piè di pagina con logo e copyright (versione compatta) */
+.footer-pagina {
+  margin-top: auto;
+  padding-top: 12px;
+  padding-bottom: 4px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+  width: 100%;
+  opacity: 0.85; /* Lo rende leggermente più delicato */
+}
+
+.logo-footer {
+  height: 30px; /* Ridotto da 35px a 22px */
+  width: auto;
+  max-width: 110px;
+  object-fit: contain;
+  display: block;
+}
+
+.testo-copyright {
+  margin: 0;
+  font-size: 0.7rem; /* Ridotto da 0.78rem */
+  color: #457b9d;
+}
+
